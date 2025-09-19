@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Main</title>
+    <meta name="description" content="Main Page">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Welcome to the Main Page</h1>
+    <h2>Welcome, <span id="username"></span>!</h2>
+    <p>Status: <span id="status"></span></p>
+    <form id="logoutForm">
+        <button type="submit">Log Out</button>
+    </form>
+    <p id="message"></p>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const usernameSpan = document.getElementById("username");
+            const statusSpan = document.getElementById("status");
+
+            // Fetch user data
+            const userResponse = await fetch('/api/user');
+            if (userResponse.ok) {
+                const userData = await userResponse.json();
+                usernameSpan.textContent = userData.login;
+                statusSpan.textContent = userData.status;
+            } else {
+                // If fetching fails, redirect to login
+                window.location.href = '/';
+            }
+        });
+
+        const logoutForm = document.getElementById('logoutForm');
+        const message = document.getElementById('message');
+
+        logoutForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const response = await fetch('/api/logout', {
+                method: 'POST'
+            });
+
+            const data = await response.json();
+            message.textContent = data.message;
+
+            if (response.ok) {
+                // Redirect on successful logout
+                window.location.href = '/';
+            }
+        });
+    </script>
+</body>
+</html>

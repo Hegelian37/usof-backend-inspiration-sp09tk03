@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Password Reminder</title>
+    <meta name="description" content="Password Reminder Page">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Password Reminder</h1>
+    <form id="reminderForm">
+        <label>Email: <input type="email" name="email" required></label><br>
+        <button type="submit">Send Reminder</button>
+    </form>
+    <p id="message"></p>
+    <p><a href="/">Back to login</a></p>
+
+    <script>
+        const form = document.getElementById('reminderForm');
+        const message = document.getElementById('message');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = form.elements['email'].value;
+
+            const response = await fetch('/api/reminder', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+            });
+
+            const data = await response.json();
+            message.textContent = data.message;
+        });
+    </script>
+</body>
+</html>
